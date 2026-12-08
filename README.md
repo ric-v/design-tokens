@@ -17,10 +17,9 @@ And add the Tailwind preset in `tailwind.config.*`:
 presets: [require("@trade-automata/design/tailwind-preset")]
 ```
 
-### Interactive 3D glass slab tracking
+### Interactive optical glass slab tracking
 
-For pointer-driven tilt and reflection on `.kc-dialog-panel` elements, update these CSS custom properties on `pointermove` (resetting on `pointerleave`):
+For pointer-driven specular reflection on `.kc-dialog-panel` elements, update these CSS custom properties on `pointermove` (resetting on `pointerleave`):
 
 - `--slab-x`, `--slab-y`: pointer coordinates inside the slab (`50%`, `0%` default)
-- `--slab-rx`, `--slab-ry`: X/Y tilt in degrees (`0deg` default)
 - `--slab-angle`: specular bevel & reflection angle (`136deg` default)

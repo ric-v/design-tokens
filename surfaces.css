@@ -26,7 +26,7 @@
   animation: kc-fade-in 180ms var(--kc-quick) both;
 }
 
-/* 3D machined optical glass slab dialog with refractive bevel and pointer tilt. */
+/* Machined optical glass slab dialog with refractive bevel and pointer highlight. */
 .kc-dialog-panel {
   isolation: isolate;
   border-radius: 16px;
@@ -36,10 +36,7 @@
   backdrop-filter: blur(26px) saturate(1.85) brightness(1.04);
   box-shadow: var(--kc-slab-shadow);
   animation: kc-dialog-in 260ms var(--kc-ease) backwards;
-  transform: perspective(1200px) rotateX(var(--slab-rx, 0deg)) rotateY(var(--slab-ry, 0deg));
-  transform-style: preserve-3d;
-  transition: transform 200ms var(--kc-quick), box-shadow 220ms var(--kc-quick);
-  will-change: transform;
+  transition: box-shadow 220ms var(--kc-quick);
 }
 
 .kc-dialog-panel:not(.fixed) {
@@ -380,7 +377,6 @@
     animation: none;
   }
   .kc-dialog-panel {
-    transform: none;
     transition: none;
   }
   .kc-dialog-panel::after {
