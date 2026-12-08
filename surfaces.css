@@ -1,0 +1,189 @@
+/* Shared optical 3D glass slabs, frosted menus, and HUD surfaces for trauma & drawdown.
+ * Import "@trade-automata/design/tokens.css" before this stylesheet.
+ */
+
+@keyframes kc-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes kc-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Transparent full-page blurred backdrop leaving the workspace visible. */
+.kc-dialog-backdrop {
+  background: transparent;
+  backdrop-filter: blur(6px) saturate(1.15);
+  -webkit-backdrop-filter: blur(6px) saturate(1.15);
+  animation: kc-fade-in 180ms var(--kc-quick) both;
+}
+
+/* 3D machined optical glass slab dialog with refractive bevel and pointer tilt. */
+.kc-dialog-panel {
+  isolation: isolate;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  background: var(--kc-dialog-bg);
+  backdrop-filter: blur(26px) saturate(1.85) brightness(1.04);
+  -webkit-backdrop-filter: blur(26px) saturate(1.85) brightness(1.04);
+  box-shadow: var(--kc-slab-shadow);
+  animation: kc-dialog-in 260ms var(--kc-ease) backwards;
+  transform: perspective(1200px) rotateX(var(--slab-rx, 0deg)) rotateY(var(--slab-ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 200ms var(--kc-quick), box-shadow 220ms var(--kc-quick);
+  will-change: transform;
+}
+
+.kc-dialog-panel:not(.fixed) {
+  position: relative;
+}
+
+.kc-dialog-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--kc-slab-bevel);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.kc-dialog-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--kc-slab-spot), var(--kc-slab-reflection);
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 29;
+  transition: opacity 260ms var(--kc-quick);
+}
+
+.kc-dialog-panel:hover::after {
+  opacity: 1;
+}
+
+.kc-dialog-panel .kc-surface,
+.kc-dialog-panel .kc-kpi {
+  background: var(--kc-slab-inner-bg);
+  backdrop-filter: blur(12px) saturate(1.35);
+  -webkit-backdrop-filter: blur(12px) saturate(1.35);
+  border-color: var(--kc-rim-strong);
+}
+
+.kc-dialog-panel .kc-surface-bar {
+  background: var(--kc-dialog-head);
+}
+
+.kc-dialog-header {
+  background: var(--kc-dialog-head);
+  border-bottom: 1px solid var(--kc-rim);
+}
+
+/* Frosted dropdowns and popovers matching the dialog glass language. */
+.kc-menu {
+  border-radius: 12px;
+  border: 1px solid var(--kc-rim-strong);
+  background: var(--kc-dialog-bg);
+  backdrop-filter: blur(22px) saturate(1.75) brightness(1.03);
+  -webkit-backdrop-filter: blur(22px) saturate(1.75) brightness(1.03);
+  box-shadow: var(--kc-menu-shadow);
+  animation: kc-dialog-in 160ms var(--kc-quick) both;
+}
+
+.kc-menu-item {
+  border-radius: 6px;
+  transition: background-color 140ms var(--kc-quick), color 140ms var(--kc-quick);
+}
+
+/* Lightweight frosted HUD strips & floating overlays over live data. */
+.kc-hud-strip {
+  border-radius: 8px;
+  border: 1px solid var(--kc-rim);
+  background: var(--kc-hud-strip-bg);
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+}
+
+.kc-hud-glass {
+  border-radius: 12px;
+  border: 1px solid var(--kc-rim-strong);
+  background: var(--kc-hud-glass-bg);
+  backdrop-filter: blur(20px) saturate(1.7);
+  -webkit-backdrop-filter: blur(20px) saturate(1.7);
+  box-shadow: var(--kc-hud-glass-shadow);
+}
+
+/* Quiet keyboard shortcut badge inside dialogs, menus & HUDs. */
+.kc-kbd {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--kc-rim-strong);
+  background: var(--kc-track-bg);
+  color: hsl(var(--foreground-2));
+  box-shadow: var(--kc-kbd-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-dialog-backdrop,
+  .kc-dialog-panel,
+  .kc-menu {
+    animation: none;
+  }
+  .kc-dialog-panel {
+    transform: none;
+    transition: none;
+  }
+  .kc-dialog-panel::after {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .kc-dialog-backdrop,
+  .kc-dialog-panel,
+  .kc-menu,
+  .kc-hud-glass,
+  .kc-hud-strip {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .kc-dialog-panel::after {
+    opacity: 0;
+  }
+  .kc-dialog-panel,
+  .kc-menu,
+  .kc-hud-glass,
+  .kc-hud-strip {
+    background: hsl(var(--card));
+  }
+  .kc-dialog-header,
+  .kc-dialog-panel .kc-surface-bar {
+    background: hsl(var(--panel-2));
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .kc-dialog-panel,
+  .kc-menu,
+  .kc-hud-glass,
+  .kc-hud-strip {
+    background: hsl(var(--card));
+  }
+}
