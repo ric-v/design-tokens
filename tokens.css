@@ -111,7 +111,8 @@
   --kc-pill-active-shadow: 0 1px 2px hsl(222 47% 11% / 0.08), 0 3px 10px -2px hsl(222 47% 11% / 0.12), inset 0 1px 0 hsl(0 0% 100% / 0.95);
 
   /* 3D optical glass slabs, frosted menus & chart HUD overlays */
-  --kc-dialog-bg: hsl(0 0% 100% / 0.50);
+  --kc-backdrop-bg: hsl(220 28% 96% / 0.22);
+  --kc-dialog-bg: hsl(0 0% 100% / 0.58);
   --kc-dialog-head: hsl(0 0% 100% / 0.22);
   --kc-slab-inner-bg: hsl(0 0% 100% / 0.46);
   --kc-slab-bevel: linear-gradient(
@@ -240,9 +241,10 @@
   --kc-pill-active-shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 4px 12px -3px rgb(0 0 0 / 0.5), inset 0 1px 0 hsl(0 0% 100% / 0.18);
 
   /* 3D optical glass slabs, frosted menus & chart HUD overlays */
-  --kc-dialog-bg: hsl(222 36% 9% / 0.48);
+  --kc-backdrop-bg: hsl(222 47% 4% / 0.44);
+  --kc-dialog-bg: hsl(222 36% 10% / 0.72);
   --kc-dialog-head: hsl(222 32% 13% / 0.24);
-  --kc-slab-inner-bg: hsl(222 32% 13% / 0.46);
+  --kc-slab-inner-bg: hsl(222 32% 13% / 0.56);
   --kc-slab-bevel: linear-gradient(
     var(--slab-angle, 136deg),
     hsl(0 0% 100% / 0.46) 0%,
@@ -277,8 +279,8 @@
     inset 0 0 0 1px hsl(0 0% 100% / 0.08),
     0 2px 0 hsl(222 42% 5% / 0.7),
     0 18px 40px -8px rgb(0 0 0 / 0.65);
-  --kc-hud-strip-bg: hsl(222 34% 9% / 0.50);
-  --kc-hud-glass-bg: hsl(222 34% 9% / 0.54);
+  --kc-hud-strip-bg: hsl(222 34% 10% / 0.60);
+  --kc-hud-glass-bg: hsl(222 34% 10% / 0.68);
   --kc-hud-glass-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.14), 0 10px 28px -8px rgb(0 0 0 / 0.55);
   --kc-kbd-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.08), 0 1px 0 rgb(0 0 0 / 0.4);
 }
