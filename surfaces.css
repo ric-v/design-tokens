@@ -140,6 +140,239 @@
   box-shadow: var(--kc-kbd-shadow);
 }
 
+/* ── Keycap control & surface primitives ──────────────────────────────────── */
+.kc-surface {
+  border-radius: 10px;
+  border: 1px solid var(--kc-rim);
+  background: var(--kc-surface-bg);
+  box-shadow: var(--kc-specular-top), var(--kc-shadow-soft);
+}
+
+.kc-surface-bar {
+  background: var(--kc-surface-muted);
+  border-bottom: 1px solid var(--kc-rim);
+}
+
+.kc-readout-card,
+.kc-readout {
+  border: 1px solid var(--kc-rim-strong);
+  background: var(--kc-readout-bg);
+  box-shadow: var(--kc-specular-top), 0 2px 0 var(--kc-ledge), var(--kc-shadow-soft);
+}
+.kc-readout-card { border-radius: 10px; }
+.kc-readout { border-radius: 7px; }
+
+.kc-kpi {
+  position: relative;
+  border-radius: 12px;
+  border: 1px solid var(--kc-rim);
+  background: var(--kc-surface-bg);
+  box-shadow: var(--kc-specular-top), var(--kc-shadow-soft);
+  transition: transform 220ms var(--kc-quick), border-color 220ms var(--kc-quick), box-shadow 220ms var(--kc-quick);
+}
+.kc-kpi:hover {
+  border-color: var(--kc-rim-strong);
+  transform: translateY(-1px);
+}
+
+/* Segmented key bank with a spring-loaded cap and glowing accent lamp. */
+.kc-seg-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--kc-rim);
+  background: var(--kc-track-bg);
+  box-shadow: var(--kc-track-inset);
+}
+
+.kc-seg-indicator {
+  border-radius: 6px;
+  background: var(--kc-pill-active-bg);
+  box-shadow: var(--kc-pill-active-shadow), 0 2px 0 var(--kc-ledge);
+  pointer-events: none;
+  transition: transform 340ms var(--kc-spring), width 340ms var(--kc-spring), opacity 180ms var(--kc-quick);
+}
+.kc-seg-indicator:not(.inset-0) {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+}
+.kc-seg-indicator::after {
+  content: "";
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  bottom: 1px;
+  height: 2px;
+  border-radius: 2px;
+  background: hsl(var(--primary));
+  box-shadow: 0 0 8px hsl(var(--primary));
+}
+
+.kc-seg-btn {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  color: hsl(var(--foreground-2));
+  transition: color 180ms var(--kc-quick), transform 180ms var(--kc-quick);
+}
+.kc-seg-btn:hover {
+  color: hsl(var(--foreground));
+}
+.kc-seg-btn[aria-selected="true"],
+.kc-seg-btn[aria-pressed="true"] {
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+.kc-seg-btn:active {
+  transform: scale(0.97);
+}
+
+/* Tactile squared keycap buttons and joined button groups. */
+.kc-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 7px;
+  border: 1px solid var(--kc-rim);
+  background: var(--kc-surface-bg);
+  color: hsl(var(--foreground-2));
+  box-shadow: var(--kc-specular-top), 0 2px 0 var(--kc-ledge);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 200ms var(--kc-quick), background-color 200ms var(--kc-quick), border-color 200ms var(--kc-quick),
+    color 180ms var(--kc-quick), box-shadow 220ms var(--kc-quick);
+}
+.kc-pill-btn:hover:not(:disabled) {
+  color: hsl(var(--foreground));
+  border-color: var(--kc-rim-strong);
+  box-shadow: var(--kc-specular-top), 0 2px 0 var(--kc-ledge), 0 4px 12px -6px rgb(0 0 0 / 0.35);
+}
+.kc-pill-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.22), 0 0 0 var(--kc-ledge);
+}
+.kc-pill-btn[aria-pressed="true"] {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.28), 0 0 12px -3px hsl(var(--primary) / 0.7);
+}
+.kc-pill-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.kc-btn-group {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  border: 1px solid var(--kc-rim-strong);
+  background: var(--kc-surface-bg);
+  box-shadow: var(--kc-specular-top), 0 2px 0 var(--kc-ledge);
+  overflow: hidden;
+}
+.kc-btn-group > button {
+  transition: background-color 160ms var(--kc-quick), color 160ms var(--kc-quick), transform 140ms var(--kc-quick);
+}
+.kc-btn-group > button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.kc-check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  border: 1px solid var(--kc-rim-strong);
+  background: var(--kc-track-bg);
+  box-shadow: var(--kc-track-inset);
+  cursor: pointer;
+  flex: none;
+  transition: background-color 200ms var(--kc-quick), border-color 200ms var(--kc-quick), box-shadow 200ms var(--kc-quick),
+    transform 180ms var(--kc-quick);
+}
+.kc-check:hover {
+  border-color: hsl(var(--primary) / 0.55);
+}
+.kc-check:active {
+  transform: scale(0.9);
+}
+.kc-check[data-checked="true"] {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.32), 0 2px 8px -2px hsl(var(--primary) / 0.6);
+}
+
+.kc-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 40px;
+  height: 24px;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--kc-rim-strong);
+  background: var(--kc-track-bg);
+  box-shadow: var(--kc-track-inset);
+  cursor: pointer;
+  flex: none;
+  transition: background-color 220ms var(--kc-quick), border-color 220ms var(--kc-quick), box-shadow 220ms var(--kc-quick);
+}
+.kc-switch[aria-checked="true"][data-tone="accent"] {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.25), 0 2px 10px -2px hsl(var(--primary) / 0.55);
+}
+.kc-switch[aria-checked="true"][data-tone="gain"] {
+  background: hsl(var(--positive));
+  border-color: hsl(var(--positive));
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.25), 0 2px 10px -2px hsl(var(--positive) / 0.55);
+}
+.kc-switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.kc-switch-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: var(--kc-thumb-bg);
+  box-shadow: var(--kc-thumb-shadow);
+  transition: transform 240ms var(--kc-ease), width 180ms var(--kc-quick);
+}
+.kc-switch[aria-checked="true"] .kc-switch-thumb {
+  transform: translateX(16px);
+}
+
+.kc-rail-btn {
+  border-radius: 8px;
+  transition: transform 180ms var(--kc-quick), background-color 180ms var(--kc-quick), color 160ms var(--kc-quick),
+    box-shadow 180ms var(--kc-quick);
+}
+.kc-rail-btn:hover {
+  transform: scale(1.03);
+}
+.kc-rail-btn:active {
+  transform: scale(0.95);
+}
+.kc-rail-btn[data-active="true"] {
+  background: var(--kc-pill-active-bg);
+  box-shadow: var(--kc-specular-top), var(--kc-shadow-soft);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kc-dialog-backdrop,
   .kc-dialog-panel,
@@ -151,6 +384,15 @@
     transition: none;
   }
   .kc-dialog-panel::after {
+    transition: none;
+  }
+  .kc-seg-indicator,
+  .kc-kpi,
+  .kc-pill-btn,
+  .kc-rail-btn,
+  .kc-check,
+  .kc-switch,
+  .kc-switch-thumb {
     transition: none;
   }
 }
