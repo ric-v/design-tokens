@@ -23,3 +23,13 @@ For pointer-driven specular reflection on `.kc-dialog-panel` elements, update th
 
 - `--slab-x`, `--slab-y`: pointer coordinates inside the slab (`50%`, `0%` default)
 - `--slab-angle`: specular bevel & reflection angle (`136deg` default)
+
+### Glass slab popovers and calendar
+
+Add `.kc-slab` to any surface (or to a `.kc-menu` popover) to give it the same optical glass slab as `.kc-dialog-panel`. The date picker calendar uses `.kc-cal-head`, `.kc-cal-day`, `.kc-cal-today`, `.kc-cal-selected`, `.kc-cal-range-middle` and `.kc-cal-outside`.
+
+### Glass buttons, fields and menus
+
+- Buttons: `.kc-btn` plus one of `.kc-btn-primary`, `.kc-btn-danger`, `.kc-btn-glass` (outline/secondary/toggle) or `.kc-btn-ghost`. Apps keep size and padding.
+- Fields: `.kc-field` for inputs, textareas and select/date triggers (recessed glass well, focus ring, `[data-state="open"]`).
+- Menus: `.kc-menu` is a thin glass slab with the same bevel; rows use `.kc-menu-item` (`[data-highlighted]` for Radix).

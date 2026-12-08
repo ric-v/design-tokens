@@ -112,43 +112,60 @@
 
   /* 3D optical glass slabs, frosted menus & chart HUD overlays */
   --kc-backdrop-bg: hsl(220 28% 96% / 0.22);
-  --kc-dialog-bg: hsl(0 0% 100% / 0.58);
+  --kc-dialog-bg: hsl(0 0% 100% / 0.52);
   --kc-dialog-head: hsl(0 0% 100% / 0.22);
   --kc-slab-inner-bg: hsl(0 0% 100% / 0.46);
   --kc-slab-bevel: linear-gradient(
     var(--slab-angle, 136deg),
-    hsl(0 0% 100% / 0.96) 0%,
-    hsl(0 0% 100% / 0.52) 24%,
-    hsl(var(--primary) / 0.22) 64%,
-    hsl(204 95% 84% / 0.72) 100%
+    hsl(0 0% 100% / 0.5) 0%,
+    hsl(0 0% 100% / 0.7) 22%,
+    hsl(0 0% 100% / 0.34) 44%,
+    hsl(222 30% 40% / 0.14) 72%,
+    hsl(204 90% 80% / 0.42) 100%
   );
   --kc-slab-reflection: linear-gradient(
     var(--slab-angle, 136deg),
-    hsl(0 0% 100% / 0.48) 0%,
-    hsl(0 0% 100% / 0.14) 22%,
-    transparent 48%,
-    hsl(var(--primary) / 0.06) 86%,
-    hsl(0 0% 100% / 0.22) 100%
+    transparent 0%,
+    hsl(0 0% 100% / 0.05) 16%,
+    hsl(0 0% 100% / 0.12) 26%,
+    hsl(0 0% 100% / 0.04) 36%,
+    transparent 50%
   );
   --kc-slab-spot: radial-gradient(
-    460px circle at var(--slab-x, 50%) var(--slab-y, 0%),
-    hsl(0 0% 100% / 0.36),
-    transparent 62%
+    520px circle at var(--slab-x, 50%) var(--slab-y, 0%),
+    hsl(0 0% 100% / 0.14),
+    transparent 64%
   );
   --kc-slab-shadow:
-    inset 0 1.5px 0 hsl(0 0% 100% / 0.95),
-    inset 0 0 0 1px hsl(0 0% 100% / 0.5),
-    inset 0 -2px 5px hsl(215 40% 72% / 0.16),
-    0 1px 0 hsl(0 0% 100% / 0.8),
-    0 3px 0 hsl(215 22% 84% / 0.58),
-    0 4px 0 hsl(222 40% 20% / 0.1),
+    var(--kc-specular-top),
+    inset 0 0 0 1px hsl(0 0% 100% / 0.42),
+    inset 0 16px 26px -20px hsl(0 0% 100% / 0.55),
+    inset 1px 0 0 hsl(190 90% 75% / 0.14),
+    inset -1px 0 0 hsl(330 80% 80% / 0.10),
+    inset 0 -1px 0 hsl(204 90% 78% / 0.45),
+    inset 0 -20px 34px -24px hsl(204 90% 70% / 0.16),
+    inset 0 -70px 90px -70px hsl(222 30% 40% / 0.08),
+    0 1px 0 hsl(204 80% 88% / 0.9),
+    0 2px 0 hsl(208 40% 80% / 0.75),
+    0 4px 0 hsl(215 22% 72% / 0.55),
+    0 5px 0 var(--kc-ledge),
     0 16px 36px -10px hsl(222 47% 11% / 0.16),
     0 34px 72px -18px hsl(222 47% 11% / 0.24);
   --kc-menu-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.85),
-    inset 0 0 0 1px hsl(0 0% 100% / 0.38),
-    0 2px 0 hsl(215 22% 84% / 0.45),
+    var(--kc-specular-top),
+    inset 0 0 0 1px hsl(0 0% 100% / 0.4),
+    inset 0 -1px 0 hsl(204 90% 78% / 0.4),
+    0 1px 0 hsl(204 80% 88% / 0.9),
+    0 2px 0 hsl(208 40% 80% / 0.7),
+    0 3px 0 var(--kc-ledge),
     0 14px 32px -8px hsl(222 47% 11% / 0.2);
+  /* Glass keycap buttons, recessed glass fields & menu rows */
+  --kc-btn-sheen: linear-gradient(180deg, hsl(0 0% 100% / 0.26) 0%, hsl(0 0% 100% / 0.07) 55%, hsl(222 30% 40% / 0.04) 100%);
+  --kc-btn-glass-bg: hsl(0 0% 100% / 0.55);
+  --kc-btn-glass-hover-bg: hsl(0 0% 100% / 0.78);
+  --kc-field-bg: hsl(220 30% 96% / 0.55);
+  --kc-field-inset: inset 0 1px 2px hsl(222 47% 11% / 0.08), inset 0 -1px 0 hsl(0 0% 100% / 0.7);
+  --kc-menu-item-hover: hsl(0 0% 100% / 0.7);
   --kc-hud-strip-bg: hsl(0 0% 100% / 0.52);
   --kc-hud-glass-bg: hsl(0 0% 100% / 0.56);
   --kc-hud-glass-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.88), 0 8px 24px -8px hsl(222 47% 11% / 0.16);
@@ -242,43 +259,60 @@
 
   /* 3D optical glass slabs, frosted menus & chart HUD overlays */
   --kc-backdrop-bg: hsl(222 47% 4% / 0.44);
-  --kc-dialog-bg: hsl(222 36% 10% / 0.72);
+  --kc-dialog-bg: hsl(222 36% 10% / 0.62);
   --kc-dialog-head: hsl(222 32% 13% / 0.24);
   --kc-slab-inner-bg: hsl(222 32% 13% / 0.56);
   --kc-slab-bevel: linear-gradient(
     var(--slab-angle, 136deg),
-    hsl(0 0% 100% / 0.46) 0%,
-    hsl(0 0% 100% / 0.16) 24%,
-    hsl(var(--primary) / 0.24) 64%,
-    hsl(206 92% 76% / 0.38) 100%
+    hsl(0 0% 100% / 0.08) 0%,
+    hsl(0 0% 100% / 0.13) 22%,
+    hsl(0 0% 100% / 0.05) 44%,
+    hsl(222 50% 2% / 0.32) 72%,
+    hsl(206 85% 76% / 0.30) 100%
   );
   --kc-slab-reflection: linear-gradient(
     var(--slab-angle, 136deg),
-    hsl(0 0% 100% / 0.14) 0%,
-    hsl(215 80% 80% / 0.05) 24%,
-    transparent 50%,
-    hsl(var(--primary) / 0.07) 86%,
-    hsl(206 90% 80% / 0.08) 100%
+    transparent 0%,
+    hsl(215 60% 92% / 0.012) 16%,
+    hsl(215 60% 92% / 0.028) 26%,
+    hsl(215 60% 92% / 0.01) 36%,
+    transparent 50%
   );
   --kc-slab-spot: radial-gradient(
-    460px circle at var(--slab-x, 50%) var(--slab-y, 0%),
-    hsl(215 90% 85% / 0.14),
-    transparent 62%
+    520px circle at var(--slab-x, 50%) var(--slab-y, 0%),
+    hsl(215 60% 88% / 0.035),
+    transparent 64%
   );
   --kc-slab-shadow:
-    inset 0 1.5px 0 hsl(0 0% 100% / 0.26),
-    inset 0 0 0 1px hsl(0 0% 100% / 0.1),
-    inset 0 -2px 6px hsl(var(--primary) / 0.14),
-    0 1px 0 hsl(0 0% 100% / 0.1),
-    0 3px 0 hsl(222 42% 5% / 0.78),
-    0 4px 0 hsl(210 90% 72% / 0.12),
+    var(--kc-specular-top),
+    inset 0 0 0 1px hsl(0 0% 100% / 0.06),
+    inset 0 16px 26px -20px hsl(0 0% 100% / 0.07),
+    inset 1px 0 0 hsl(190 90% 70% / 0.06),
+    inset -1px 0 0 hsl(330 80% 72% / 0.05),
+    inset 0 -1px 0 hsl(206 80% 76% / 0.14),
+    inset 0 -20px 34px -24px hsl(206 90% 70% / 0.12),
+    inset 0 -90px 110px -80px hsl(222 60% 2% / 0.4),
+    0 1px 0 hsl(206 60% 72% / 0.16),
+    0 2px 0 hsl(212 40% 30% / 0.55),
+    0 4px 0 hsl(222 40% 9% / 0.9),
+    0 5px 0 var(--kc-ledge),
     0 18px 38px -10px rgb(0 0 0 / 0.52),
     0 38px 80px -18px rgb(0 0 0 / 0.8);
   --kc-menu-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.2),
-    inset 0 0 0 1px hsl(0 0% 100% / 0.08),
-    0 2px 0 hsl(222 42% 5% / 0.7),
+    var(--kc-specular-top),
+    inset 0 0 0 1px hsl(0 0% 100% / 0.05),
+    inset 0 -1px 0 hsl(206 80% 76% / 0.12),
+    0 1px 0 hsl(206 60% 72% / 0.14),
+    0 2px 0 hsl(212 40% 30% / 0.5),
+    0 3px 0 var(--kc-ledge),
     0 18px 40px -8px rgb(0 0 0 / 0.65);
+  /* Glass keycap buttons, recessed glass fields & menu rows */
+  --kc-btn-sheen: linear-gradient(180deg, hsl(0 0% 100% / 0.14) 0%, hsl(0 0% 100% / 0.03) 55%, hsl(222 60% 2% / 0.12) 100%);
+  --kc-btn-glass-bg: hsl(222 30% 16% / 0.5);
+  --kc-btn-glass-hover-bg: hsl(222 30% 21% / 0.62);
+  --kc-field-bg: hsl(222 40% 5% / 0.45);
+  --kc-field-inset: inset 0 1px 3px rgb(0 0 0 / 0.45), inset 0 -1px 0 hsl(206 80% 80% / 0.07);
+  --kc-menu-item-hover: hsl(0 0% 100% / 0.07);
   --kc-hud-strip-bg: hsl(222 34% 10% / 0.60);
   --kc-hud-glass-bg: hsl(222 34% 10% / 0.68);
   --kc-hud-glass-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.14), 0 10px 28px -8px rgb(0 0 0 / 0.55);

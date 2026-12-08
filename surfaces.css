@@ -26,8 +26,10 @@
   animation: kc-fade-in 180ms var(--kc-quick) both;
 }
 
-/* Machined optical glass slab dialog with refractive bevel and pointer highlight. */
-.kc-dialog-panel {
+/* Machined optical glass slab (dialogs, and .kc-slab popovers such as the date picker)
+ * with refractive bevel and pointer highlight. */
+.kc-dialog-panel,
+.kc-slab {
   isolation: isolate;
   border-radius: 16px;
   border: 1px solid transparent;
@@ -39,11 +41,14 @@
   transition: box-shadow 220ms var(--kc-quick);
 }
 
-.kc-dialog-panel:not(.fixed) {
+.kc-dialog-panel:not(.fixed),
+.kc-slab:not(.fixed) {
   position: relative;
 }
 
-.kc-dialog-panel::before {
+.kc-dialog-panel::before,
+.kc-slab::before,
+.kc-menu::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -57,7 +62,8 @@
   z-index: 30;
 }
 
-.kc-dialog-panel::after {
+.kc-dialog-panel::after,
+.kc-slab::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -69,7 +75,8 @@
   transition: opacity 260ms var(--kc-quick);
 }
 
-.kc-dialog-panel:hover::after {
+.kc-dialog-panel:hover::after,
+.kc-slab:hover::after {
   opacity: 1;
 }
 
@@ -90,10 +97,14 @@
   border-bottom: 1px solid var(--kc-rim);
 }
 
-/* Frosted dropdowns and popovers matching the dialog glass language. */
+/* Frosted dropdowns and popovers: a thinner glass slab with the same bevel. */
+:where(.kc-menu) {
+  position: relative;
+}
 .kc-menu {
+  isolation: isolate;
   border-radius: 12px;
-  border: 1px solid var(--kc-rim-strong);
+  border: 1px solid transparent;
   background: var(--kc-dialog-bg);
   -webkit-backdrop-filter: blur(22px) saturate(1.75) brightness(1.03);
   backdrop-filter: blur(22px) saturate(1.75) brightness(1.03);
@@ -101,9 +112,122 @@
   animation: kc-dialog-in 160ms var(--kc-quick) both;
 }
 
+/* A frosted menu promoted to a glass slab (e.g. date picker popover). */
+.kc-menu.kc-slab {
+  border-radius: 14px;
+  border-color: transparent;
+  box-shadow: var(--kc-slab-shadow);
+}
+
 .kc-menu-item {
   border-radius: 6px;
-  transition: background-color 140ms var(--kc-quick), color 140ms var(--kc-quick);
+  transition: background-color 140ms var(--kc-quick), color 140ms var(--kc-quick), box-shadow 140ms var(--kc-quick);
+}
+.kc-menu-item[data-highlighted],
+.kc-menu-item:focus-visible,
+.kc-menu-item[data-state="open"] {
+  outline: none;
+  background: var(--kc-menu-item-hover);
+  color: hsl(var(--foreground));
+  box-shadow: var(--kc-specular-top), inset 0 0 0 1px var(--kc-rim);
+}
+
+/* ── Glass keycap buttons ─────────────────────────────────────────────────
+ * Layout (size, padding, gap) stays with the app; these set material + press. */
+.kc-btn {
+  border: 1px solid transparent;
+  transition: transform 140ms var(--kc-quick), background-color 160ms var(--kc-quick), border-color 160ms var(--kc-quick),
+    color 160ms var(--kc-quick), box-shadow 200ms var(--kc-quick), filter 160ms var(--kc-quick);
+}
+.kc-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+.kc-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--kc-glow);
+}
+
+.kc-btn-primary,
+.kc-btn-danger {
+  color: hsl(var(--primary-foreground));
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.3), inset 0 -1px 0 hsl(0 0% 0% / 0.14), 0 2px 0 var(--kc-ledge),
+    0 6px 16px -8px var(--kc-btn-tint);
+}
+.kc-btn-primary {
+  --kc-btn-tint: hsl(var(--primary) / 0.6);
+  background: var(--kc-btn-sheen), hsl(var(--primary));
+  border-color: hsl(var(--primary));
+}
+.kc-btn-danger {
+  --kc-btn-tint: hsl(var(--destructive) / 0.6);
+  background: var(--kc-btn-sheen), hsl(var(--destructive));
+  border-color: hsl(var(--destructive));
+  color: hsl(var(--destructive-foreground));
+}
+.kc-btn-primary:hover:not(:disabled),
+.kc-btn-danger:hover:not(:disabled) {
+  filter: brightness(1.07);
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.34), inset 0 -1px 0 hsl(0 0% 0% / 0.14), 0 2px 0 var(--kc-ledge),
+    0 0 18px -4px var(--kc-btn-tint);
+}
+
+.kc-btn-glass {
+  background: var(--kc-btn-sheen), var(--kc-btn-glass-bg);
+  border-color: var(--kc-rim-strong);
+  color: hsl(var(--foreground));
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: var(--kc-specular-top), 0 2px 0 var(--kc-ledge);
+}
+.kc-btn-glass:hover:not(:disabled) {
+  background: var(--kc-btn-sheen), var(--kc-btn-glass-hover-bg);
+  border-color: hsl(var(--foreground) / 0.18);
+}
+.kc-btn-glass[data-pressed="true"],
+.kc-btn-glass[aria-pressed="true"] {
+  background: var(--kc-btn-glass-hover-bg);
+  color: hsl(var(--foreground));
+  transform: translateY(1px);
+  box-shadow: var(--kc-field-inset);
+}
+
+.kc-btn-ghost {
+  background: transparent;
+  color: hsl(var(--foreground-2));
+}
+.kc-btn-ghost:hover:not(:disabled) {
+  background: var(--kc-menu-item-hover);
+  color: hsl(var(--foreground));
+  box-shadow: var(--kc-specular-top), inset 0 0 0 1px var(--kc-rim);
+}
+
+.kc-btn-primary:active:not(:disabled),
+.kc-btn-danger:active:not(:disabled),
+.kc-btn-glass:active:not(:disabled) {
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.25), 0 0 0 var(--kc-ledge);
+}
+
+/* ── Recessed glass fields (inputs, textareas, select & date triggers) ──── */
+.kc-field {
+  border: 1px solid var(--kc-rim-strong);
+  background: var(--kc-field-bg);
+  -webkit-backdrop-filter: blur(8px) saturate(1.2);
+  backdrop-filter: blur(8px) saturate(1.2);
+  box-shadow: var(--kc-field-inset);
+  transition: border-color 160ms var(--kc-quick), box-shadow 200ms var(--kc-quick), background-color 160ms var(--kc-quick);
+}
+.kc-field:hover:not(:disabled) {
+  border-color: hsl(var(--foreground) / 0.2);
+}
+.kc-field:focus,
+.kc-field:focus-visible,
+.kc-field[data-state="open"] {
+  outline: none;
+  border-color: hsl(var(--primary) / 0.6);
+  box-shadow: var(--kc-field-inset), 0 0 0 4px hsl(var(--primary) / 0.15);
+}
+.kc-field::placeholder {
+  color: hsl(var(--muted-foreground) / 0.7);
 }
 
 /* Lightweight frosted HUD strips & floating overlays over live data. */
@@ -370,16 +494,98 @@
   box-shadow: var(--kc-specular-top), var(--kc-shadow-soft);
 }
 
+/* ── Glass slab calendar ────────────────────────────────────────────────────
+ * Keycap day cells; selection is a lit primary keycap, ranges a soft band. */
+.kc-cal-head {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+
+.kc-cal-day {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: hsl(var(--foreground-2));
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 140ms var(--kc-quick), color 140ms var(--kc-quick), box-shadow 160ms var(--kc-quick),
+    transform 140ms var(--kc-quick);
+}
+.kc-cal-day:hover:not([aria-selected="true"]):not(:disabled) {
+  background: var(--kc-track-bg);
+  color: hsl(var(--foreground));
+  box-shadow: var(--kc-specular-top), inset 0 0 0 1px var(--kc-rim);
+}
+.kc-cal-day:active:not(:disabled) {
+  transform: scale(0.94);
+}
+.kc-cal-day:focus-visible {
+  outline: none;
+  box-shadow: var(--kc-glow);
+}
+.kc-cal-day:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.kc-cal-today {
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+.kc-cal-today::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 999px;
+  background: hsl(var(--primary));
+  box-shadow: 0 0 6px hsl(var(--primary) / 0.8);
+}
+
+.kc-cal-outside {
+  opacity: 0.4;
+}
+
+.kc-cal-selected {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.28), 0 2px 0 var(--kc-ledge), 0 0 12px -3px hsl(var(--primary) / 0.7);
+}
+.kc-cal-selected.kc-cal-today::after {
+  background: hsl(var(--primary-foreground));
+  box-shadow: none;
+}
+.kc-cal-selected.kc-cal-range-middle {
+  border-radius: 0;
+  background: hsl(var(--primary) / 0.14);
+  color: hsl(var(--foreground));
+  font-weight: 500;
+  box-shadow: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kc-dialog-backdrop,
   .kc-dialog-panel,
   .kc-menu {
     animation: none;
   }
-  .kc-dialog-panel {
+  .kc-dialog-panel,
+  .kc-slab {
     transition: none;
   }
-  .kc-dialog-panel::after {
+  .kc-dialog-panel::after,
+  .kc-slab::after {
     transition: none;
   }
   .kc-seg-indicator,
@@ -388,7 +594,10 @@
   .kc-rail-btn,
   .kc-check,
   .kc-switch,
-  .kc-switch-thumb {
+  .kc-switch-thumb,
+  .kc-cal-day,
+  .kc-btn,
+  .kc-field {
     transition: none;
   }
 }
@@ -402,10 +611,12 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .kc-dialog-panel::after {
+  .kc-dialog-panel::after,
+  .kc-slab::after {
     opacity: 0;
   }
   .kc-dialog-panel,
+  .kc-slab,
   .kc-menu,
   .kc-hud-glass,
   .kc-hud-strip {
