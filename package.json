@@ -1,0 +1,13 @@
+{
+  "name": "@trade-automata/design",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared design tokens and Tailwind preset for trauma and drawdown",
+  "main": "./tailwind-preset.cjs",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./tailwind-preset": "./tailwind-preset.cjs",
+    "./package.json": "./package.json"
+  },
+  "files": ["tokens.css", "tailwind-preset.cjs", "README.md"]
+}
